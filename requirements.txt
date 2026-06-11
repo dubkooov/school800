@@ -1,0 +1,11 @@
+django
+rarfile
+pdf2image
+whitenoise
+openai
+celery
+requests
+requests[socks]
+redis
+psycopg
+psycopg2-binary

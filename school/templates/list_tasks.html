@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block title %}Контрольные работы{% endblock title %}
+{% load static %}
+
+{% block content %}
+    <div class="breadcrumbs">
+        <a href="{% url 'home' %}">История загрузок</a>
+        <svg width="9" height="11" viewBox="0 0 9 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M0.188 0.649999L8.648 4.664V6.626L0.188 10.64V8.642L7.118 5.654L0.188 2.666V0.649999Z"
+                  fill="black"/>
+        </svg>
+        <a href={% url 'list_tasks' file_name %}> {{ kr_type }} </a>
+    </div>
+    <h2 class="list-tasks-header">Контрольная работа</h2>
+    <div class="list-block">
+        {% for kr in kr_types %}
+            <div class="block">
+                <p>Тема: <span>{{ kr }}</span></p>
+                <p>Статус: <span>Проверено</span></p>
+                <a href="{% url 'task' kr file_name %}">Посмотреть</a>
+            </div>
+        {% endfor %}
+
+    </div>
+
+{% endblock content %} 

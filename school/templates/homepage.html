@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}Темы{% endblock title %}
+{% load static %}
+
+{% block content %}
+    <div class="pageHeader">
+        <span>Загрузите архив с расширением zip или rar<br>
+            С именованием внутри файлов архива видом:<br>
+            "Тип_контрольной-ФИО_ученика".pdf</span>
+        <form method="post" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+            <div hidden>{{ form.uploaded_file }}</div>
+            <label for="id_uploaded_file" class="custom-button">Загрузить</label>
+        </form>
+
+        <script>
+            document.getElementById("id_uploaded_file").onchange = function () {
+                this.form.submit();
+            };
+            setInterval(function () {
+                window.location.reload();
+            }, 30000);
+        </script>
+    </div>
+    <h2 class="history-header">История загрузок</h2>
+    {% include "history.html" %}
+{% endblock content %}

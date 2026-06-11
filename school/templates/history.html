@@ -1,0 +1,35 @@
+{% load static %}
+
+{% block content %}
+
+    <div class="history-table">
+        <div class="thead">
+            <div>Дата загрузки</div>
+            <div>Название КР,<br> класс</div>
+            <div>Загруженный архив</div>
+            <div>Время проверки</div>
+            <div>Количество файлов<br> в архиве</div>
+            <div>Результаты</div>
+        </div>
+        <div class="tbody">
+            {% for hist in hists %}
+                <div>{{ hist.date|date:"d-m-Y H:i:s" }}</div>
+                <div>{{ hist.krname }}</div>
+                <div>{{ hist.archivename }}</div>
+                <div>{{ hist.check_date }}</div>
+                <div>{{ hist.number_files }}</div>
+
+                {% if hist.is_checking %}
+                    <div onclick="alert('Архив ещё проверяется, дождитесь полной проверки.')">
+                        Проверяется
+                    </div>
+                {% else %}
+                    <div onclick="window.location.href='{% url 'list_tasks' hist.archivename %}'">
+                        Посмотреть
+                    </div>
+                {% endif %}
+            {% endfor %}
+        </div>
+    </div>
+
+{% endblock content %}

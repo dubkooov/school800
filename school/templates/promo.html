@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}{% endblock title %}</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'style.css' %}">
+</head>
+<body>
+<div class="promo">
+    <header class="header">
+        <a class="logo" href="https://shkola800.ru/">
+            <img alt="logo" src="{% static  'images/logo.svg' %}">
+        </a>
+        <div class="nav">
+            <a class="nav-link" href="#capabilities">Что умеет система?</a>
+            <a class="nav-link" href="#howWork">Как это работает?</a>
+        </div>
+    </header>
+    <section>
+        <h1 class="header-name">Критериальная оценка искусственным интеллектом</h1>
+        <div class="content-block">
+            <p>Проект <span class="orange">«Критериальная оценка ИИ | Школа 800»</span> – система автоматического
+                критериального
+                оценивания, которая быстро и точно проверит работы учащихся, используя искусственный интеллект!
+            </p>
+            <p>Учителя ежедневно сталкиваются с задачей проверки работ учащихся, затрачивая <span class="blue">до 30% своего рабочего времени</span>.
+                Система <span class="orange">«Критериальная оценка ИИ»</span>позволит учителям сосредоточиться на более
+                важных аспектах образовательного процесса, поручив рутинную работу умным технологиям.</p>
+            <a href="{% url 'home' %}" class="redirect-button">попробовать</a>
+        </div>
+    </section>
+    <h2 id="capabilities">что умеет система</h2>
+    <section class="capabilities">
+        <div class="capabilities-block"><img src="{% static 'images/number1.svg' %}"
+                                             alt=""><span>Принимать архив отсканированных работ учащихся</span>
+        </div>
+        <div class="capabilities-block"><img src="{% static 'images/number2.svg' %}" alt=""><span>Критериально оценивать каждое задание с помощью искусственного интеллекта</span>
+        </div>
+        <div class="capabilities-block"><img src="{% static 'images/number3.svg' %}" alt=""><span>Комментировать качество выполнения упражнений с рекомендациями для дальнейшего изучения материала</span>
+        </div>
+        <div class="capabilities-block"><img src="{% static 'images/number4.svg' %}" alt=""><span>Дает возможность внести изменения в оценку и комментарии к заданиям на усмотрение учителя.</span>
+        </div>
+        <div class="capabilities-block"><img src="{% static 'images/number5.svg' %}" alt=""><span>Бережно хранить историю всех загруженных файлов, чтобы ничего не потерялось</span>
+        </div>
+        <div class="capabilities-block"><img src="{% static 'images/tick.svg' %}" alt=""></div>
+    </section>
+    <h2 id="howWork">как это работает</h2>
+    <section class="instruction">
+        <div class="instruction-block">
+            <img src="{% static 'images/loading.svg' %}" alt="loading">
+            <span>Пользователь загружает архив файлов со сканированными работами учеников одного класса</span>
+        </div>
+        <div class="instruction-block">
+            <img src="{% static 'images/arrow.svg' %}" alt="">
+        </div>
+        <div class="instruction-block">
+            <img src="{% static 'images/detection.svg' %}" alt="detection">
+            <span>Первая модель искусственного интеллекта распознает текст решений, написанных от руки</span>
+        </div>
+        <div class="instruction-block">
+            <img src="{% static 'images/arrow.svg' %}" alt="">
+        </div>
+        <div class="instruction-block">
+            <img src="{% static 'images/check.svg' %}" alt="check">
+            <span>Вторая, мультимодальная, модель ставит оценку и комментирует качество выполнения задания</span>
+        </div>
+        <div class="instruction-block">
+            <img src="{% static 'images/arrow.svg' %}" alt="">
+        </div>
+        <div class="instruction-block">
+            <img src="{% static 'images/save.svg' %}" alt="save">
+            <span>База данных сохраняет проверенную работу для постоянного доступа к ней</span>
+        </div>
+
+    </section>
+    <footer>
+        <div class="copyright-block">
+            <img src="{% static 'images/copyright.svg' %}" alt="copyright">
+            <span>школа 800</span>
+        </div>
+        <div class="created">
+            <a href="https://lad-academy.ru/main">
+                <img src="{% static 'images/logo-Lad-academy.svg' %}" alt="logo-Lad-academy">
+            </a>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>

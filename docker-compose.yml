@@ -1,0 +1,72 @@
+version: '3.8'
+
+services:
+  django:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: schoolproject_django
+    container_name: schoolproject_django
+    volumes:
+      - .:/schoolproject_django
+      - schoolproject_static:/schoolproject_django/staticfiles
+    # ports:
+    #   - "8050:8050"
+    cap_add:
+      - NET_ADMIN
+    devices:
+      - /dev/net/tun
+    network_mode:
+      "host"
+    environment:
+      - DEBUG=${DEBUG}
+      - SECRET_KEY=${SECRET_KEY}
+      - ALLOWED_HOSTS=${ALLOWED_HOSTS}
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      # - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_HOST=127.0.0.1
+      - POSTGRES_PORT=${POSTGRES_PORT}
+      - CELERY_BROKER_URL=${CELERY_BROKER_URL}
+    command: bash -c "sleep 60 &&
+      python manage.py collectstatic --no-input &&
+      python manage.py makemigrations &&
+      python manage.py migrate &&
+      celery -A schoolproject worker --loglevel=info &
+      gunicorn schoolproject.wsgi:application -b 0.0.0.0:8050"
+  postgres:
+    restart: always
+    build:
+      context: .
+      dockerfile: Dockerfile-postgres
+    image: schoolproject_postgres
+    container_name: schoolproject_postgres
+    network_mode:
+      "host"
+    environment:
+      - POSTGRES_DB=${POSTGRES_DB}
+      - POSTGRES_USER=${POSTGRES_USER}
+      - POSTGRES_PASSWORD=${POSTGRES_PASSWORD}
+      # - POSTGRES_HOST=${POSTGRES_HOST}
+      - POSTGRES_HOST=127.0.0.1
+      - POSTGRES_PORT=${POSTGRES_PORT}
+    volumes:
+      - schoolproject_postgres:/var/lib/postgresql/data/
+  redis:
+    restart: always
+    build:
+      context: .
+      dockerfile: Dockerfile-redis
+    image: schoolproject_redis
+    container_name: schoolproject_redis
+    # ports:
+    #   - "6379:6379"
+    network_mode:
+      "host"
+    environment:
+      - REDIS_HOST=127.0.0.1
+
+volumes:
+  schoolproject_static:
+  schoolproject_postgres:
